@@ -1,7 +1,15 @@
+use crate::articles::Article;
+use crate::articles::ArticleRepository;
+use crate::error::AppError;
+use crate::state::{SettleGuard, StateCell, handle};
+use futures::lock::Mutex;
+use std::rc::Rc;
+
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct ArticleData {
-    pub id: Stirng,
+    pub id: String,
     pub article: Option<Article>,
+    pub error: Option<AppError>,
     pub loaded: bool,
 }
 

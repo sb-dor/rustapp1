@@ -1,3 +1,6 @@
+use crate::articles::Comment;
+use crate::articles::Post;
+
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Article {
     pub post: Post,

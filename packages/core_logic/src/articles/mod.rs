@@ -1,7 +1,11 @@
 mod article;
 mod article_controller;
 mod article_repository;
+mod post;
+mod comment;
 
 pub use article::Article;
 pub use article_controller::ArticleData;
-pub use article_repository::{FeedRepository, FeedRepositoryImpl};
+pub use article_repository::{ArticleRepository, ArticleRepositoryImpl};
+pub use post::{Post};
+pub use comment::{Comment};

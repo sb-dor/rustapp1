@@ -1,41 +1,27 @@
 use crate::error::ApiError;
-use crate::models::{FeedPage, SortMode};
+use crate::articles::Article;
 use crate::reddit::RedditApi;
 use async_trait::async_trait;
 use std::rc::Rc;
 
-/// What the controller needs. Stateless; implemented over the network or a fake.
 #[async_trait(?Send)]
-pub trait FeedRepository {
-    async fn page(
-        &self,
-        subreddit: &str,
-        sort: SortMode,
-        after: Option<&str>,
-    ) -> Result<FeedPage, ApiError>;
+pub trait ArticleRepository {
+    async fn article(&self, id: &str) -> Result<Article, ApiError>;
 }
 
-pub struct FeedRepositoryImpl {
+pub struct ArticleRepositoryImpl {
     api: Rc<dyn RedditApi>,
-    page_size: u32,
 }
 
-impl FeedRepositoryImpl {
-    pub fn new(api: Rc<dyn RedditApi>, page_size: u32) -> Self {
-        Self { api, page_size }
+impl ArticleRepositoryImpl {
+    pub fn new(api: Rc<dyn RedditApi>) -> Self {
+        Self { api }
     }
 }
 
 #[async_trait(?Send)]
-impl FeedRepository for FeedRepositoryImpl {
-    async fn page(
-        &self,
-        subreddit: &str,
-        sort: SortMode,
-        after: Option<&str>,
-    ) -> Result<FeedPage, ApiError> {
-        self.api
-            .fetch_feed(subreddit, sort, after, self.page_size)
-            .await
+impl ArticleRepository for ArticleRepositoryImpl {
+    async fn article(&self, id: &str) -> Result<Article, ApiError> {
+        self.api.fetch_article(id).await
     }
 }
