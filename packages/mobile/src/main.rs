@@ -1,24 +1,36 @@
 use dioxus::prelude::*;
 
+use articles_view::ArticlesView;
+use core_logic::{dependencies::Dependencies, reddit::demo::DemoRedditApi};
+use std::rc::Rc;
+use std::sync::OnceLock;
 use ui::Navbar;
-use views::{Blog, Home};
+use views::Blog;
 
+mod articles_view;
 mod views;
+
+static BUILDER: OnceLock<fn() -> Dependencies> = OnceLock::new();
+const MAIN_CSS: Asset = asset!("/assets/main.css");
+
+pub fn buil_dependencies() -> Dependencies {
+    let api = Rc::new(DemoRedditApi);
+    Dependencies::new(api)
+}
+
+fn main() {
+    let _ = BUILDER.set(buil_dependencies);
+    dioxus::launch(App);
+}
 
 #[derive(Debug, Clone, Routable, PartialEq)]
 #[rustfmt::skip]
 enum Route {
     #[layout(MobileNavbar)]
     #[route("/")]
-    Home {},
+    ArticlesView {},
     #[route("/blog/:id")]
     Blog { id: i32 },
-}
-
-const MAIN_CSS: Asset = asset!("/assets/main.css");
-
-fn main() {
-    dioxus::launch(App);
 }
 
 #[component]
@@ -40,7 +52,7 @@ fn MobileNavbar() -> Element {
     rsx! {
         Navbar {
             Link {
-                to: Route::Home {},
+                to: Route::ArticlesView  {},
                 "Home"
             }
             Link {

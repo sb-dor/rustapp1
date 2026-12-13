@@ -65,6 +65,7 @@ impl ArticleController {
     pub async fn load(&self, id: &str) {
         let _turn = self.queue.lock().await;
         let mut data = ArticleData {
+            loaded: false,
             id: id.to_owned(),
             ..ArticleData::default()
         };

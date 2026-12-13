@@ -3506,6 +3506,7 @@ dependencies = [
 name = "mobile"
 version = "0.1.0"
 dependencies = [
+ "core_logic",
  "dioxus",
  "ui",
 ]

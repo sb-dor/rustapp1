@@ -1,10 +1,11 @@
-use crate::error::ApiError;
 use crate::articles::Article;
+use crate::error::ApiError;
 use crate::reddit::RedditApi;
 use async_trait::async_trait;
 use std::rc::Rc;
 
 #[async_trait(?Send)]
+
 pub trait ArticleRepository {
     async fn article(&self, id: &str) -> Result<Article, ApiError>;
 }
